@@ -1,0 +1,525 @@
+/* Modern Design System for Canvas Studio */
+:root {
+  --bg-app: radial-gradient(circle at center, #1e293b, #0f172a);
+  --bg-dock: rgba(15, 23, 42, 0.75);
+  --bg-dock-hover: rgba(30, 41, 59, 0.85);
+  --border-dock: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  /* Canvas Theme Variables */
+  --canvas-bg-light: #ffffff;
+  --canvas-bg-dark: #121214;
+  --grid-color-light: rgba(0, 0, 0, 0.06);
+  --grid-color-dark: rgba(255, 255, 255, 0.04);
+  
+  /* Actions */
+  --accent-color: #3b82f6; /* Modern Blue */
+  --accent-glow: rgba(59, 130, 246, 0.4);
+  --danger-color: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.3);
+  --success-color: #10b981;
+  --success-glow: rgba(16, 185, 129, 0.3);
+  
+  /* Border Radii & Shadows */
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-full: 9999px;
+  --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(59, 130, 246, 0.1);
+  --shadow-canvas: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+  
+  /* Fonts */
+  --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* App Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  position: relative;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  background: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-dock);
+  z-index: 10;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dock);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.back-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(-2px);
+}
+
+.title-group h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Control Buttons */
+.control-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dock);
+  color: var(--text-muted);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+}
+
+.control-btn.active {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: white;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Workspace containing the Canvas */
+.workspace {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 2rem 7rem 2rem; /* padded bottom to allow space for the floating dock */
+  position: relative;
+  overflow: hidden;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-canvas);
+  overflow: hidden;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Light Theme Canvas Settings */
+.canvas-wrapper.light-theme {
+  background-color: var(--canvas-bg-light);
+}
+
+.canvas-wrapper.light-theme.show-grid {
+  background-image: 
+    linear-gradient(to right, var(--grid-color-light) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color-light) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Dark Theme Canvas Settings */
+.canvas-wrapper.dark-theme {
+  background-color: var(--canvas-bg-dark);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.canvas-wrapper.dark-theme.show-grid {
+  background-image: 
+    linear-gradient(to right, var(--grid-color-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color-dark) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: none; /* Hide real cursor to render custom circular brush cursor */
+}
+
+/* Custom brush preview cursor */
+.brush-preview {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 0 2px rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 100;
+}
+
+/* Floating Bottom Dock / Toolbar */
+.toolbar-dock {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-dock);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-dock);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.75rem 1.5rem;
+  box-shadow: var(--shadow-premium);
+  z-index: 100;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 95%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.toolbar-dock:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px rgba(59, 130, 246, 0.15);
+}
+
+.dock-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Dock Buttons */
+.dock-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dock-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.dock-btn.active {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+/* Icon Buttons (Undo, Redo, Clear, Save) */
+.dock-btn-icon {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dock-btn-icon:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.dock-btn-icon:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.dock-btn-icon.danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.dock-btn-icon.success:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+/* Color Palette Swatches */
+.colors {
+  gap: 0.4rem;
+}
+
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-color: var(--swatch-color);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+.color-swatch:hover {
+  transform: scale(1.2);
+}
+
+.color-swatch.active {
+  transform: scale(1.15);
+  border-color: var(--text-primary);
+  box-shadow: 0 0 10px var(--swatch-color);
+}
+
+/* Custom Color Picker input styling overlay */
+.color-picker-wrapper {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#custom-color-picker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.custom-swatch {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(45deg, #ff4757, #2ed573, #1e90ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border: none;
+  pointer-events: none;
+}
+
+/* Brush Size Section */
+.size-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.5rem;
+}
+
+.size-controls svg {
+  color: var(--text-muted);
+}
+
+/* Custom Input Range */
+#brush-size {
+  -webkit-appearance: none;
+  width: 110px;
+  height: 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+  cursor: pointer;
+}
+
+#brush-size::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-glow);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+#brush-size::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-dock);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 42px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Alert/Notification Styles */
+.toast-msg {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translate(-50%, -20px);
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--border-dock);
+  color: var(--text-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 1000;
+}
+
+.toast-msg.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 890px) {
+  .toolbar-dock {
+    border-radius: var(--radius-lg);
+    bottom: 1.5rem;
+    padding: 0.6rem 1.2rem;
+    gap: 0.8rem;
+  }
+  .divider {
+    height: 20px;
+  }
+  #brush-size {
+    width: 80px;
+  }
+  .app-header {
+    padding: 1rem;
+  }
+  .workspace {
+    padding: 1rem 1rem 7.5rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .tagline {
+    display: none;
+  }
+  .toolbar-dock {
+    width: 92%;
+    gap: 0.5rem;
+    padding: 0.5rem 0.8rem;
+  }
+  .dock-btn span {
+    display: none;
+  }
+  .dock-btn {
+    padding: 0.5rem;
+  }
+  .colors {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.4rem;
+  }
+  .operations {
+    order: 2;
+  }
+  .size {
+    order: 3;
+  }
+  .tools {
+    order: 0;
+  }
+  .divider {
+    display: none;
+  }
+}

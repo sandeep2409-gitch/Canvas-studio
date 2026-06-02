@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 10 of 30-Days Web Apps: Canvas Canvas Studio. A premium, responsive HTML5 Canvas drawing application with touch support, undo/redo stacks, brush and eraser customization, grid overlay, and PNG export.">
+  <title>Canvas Studio - Day 10 Drawing App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <a href="../README.md" class="back-link" title="Back to Challenge Dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Day 10</span>
+        </a>
+        <div class="title-group">
+          <h1>Canvas Studio</h1>
+          <p class="tagline">A premium, fluid sketching & drawing workspace</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <!-- Canvas Theme & Grid Toggles -->
+        <button id="theme-toggle" class="control-btn" title="Toggle Canvas Theme (Light/Dark)">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="moon-icon hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="grid-toggle" class="control-btn" title="Toggle Background Grid">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Canvas Workspace -->
+    <main class="workspace">
+      <div id="canvas-wrapper" class="canvas-wrapper light-theme show-grid">
+        <canvas id="paint-canvas"></canvas>
+        <div id="brush-preview" class="brush-preview"></div>
+      </div>
+    </main>
+
+    <!-- Floating Bottom Dock / Toolbar -->
+    <footer class="toolbar-dock">
+      <div class="dock-section tools">
+        <button id="tool-brush" class="dock-btn active" title="Brush Tool (B)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+          <span class="label">Brush</span>
+        </button>
+        <button id="tool-eraser" class="dock-btn" title="Eraser Tool (E)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21Z"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          <span class="label">Eraser</span>
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Color Palette -->
+      <div class="dock-section colors" id="color-palette">
+        <button class="color-swatch active" data-color="#1e1e1e" style="--swatch-color: #1e1e1e;" title="Slate Black"></button>
+        <button class="color-swatch" data-color="#f8f9fa" style="--swatch-color: #f8f9fa; border: 1px solid rgba(0,0,0,0.15);" title="Paper White"></button>
+        <button class="color-swatch" data-color="#ff4757" style="--swatch-color: #ff4757;" title="Sunset Red"></button>
+        <button class="color-swatch" data-color="#2ed573" style="--swatch-color: #2ed573;" title="Emerald Green"></button>
+        <button class="color-swatch" data-color="#1e90ff" style="--swatch-color: #1e90ff;" title="Electric Blue"></button>
+        <button class="color-swatch" data-color="#ffa502" style="--swatch-color: #ffa502;" title="Neon Orange"></button>
+        <button class="color-swatch" data-color="#9b59b6" style="--swatch-color: #9b59b6;" title="Amethyst Purple"></button>
+        <div class="color-picker-wrapper">
+          <input type="color" id="custom-color-picker" value="#1e1e1e" title="Custom Color">
+          <button class="color-swatch custom-swatch" id="custom-color-btn" title="More Colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Brush Size Slider -->
+      <div class="dock-section size">
+        <div class="size-controls">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>
+          <input type="range" id="brush-size" min="1" max="50" value="8" title="Brush Size">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>
+          <span id="brush-size-val" class="badge">8px</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- History and Canvas Controls -->
+      <div class="dock-section operations">
+        <button id="op-undo" class="dock-btn-icon" title="Undo (Ctrl+Z)" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button id="op-redo" class="dock-btn-icon" title="Redo (Ctrl+Y)" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+        </button>
+        <button id="op-clear" class="dock-btn-icon danger" title="Clear Canvas">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+        </button>
+        <button id="op-export" class="dock-btn-icon success" title="Export as PNG">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
